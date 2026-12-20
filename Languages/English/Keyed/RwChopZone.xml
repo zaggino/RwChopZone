@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RwChopZone_AreaLabel>chop zone</RwChopZone_AreaLabel>
+  <RwChopZone_DesignatorExpand>Expand chop zone</RwChopZone_DesignatorExpand>
+  <RwChopZone_DesignatorExpandDesc>Expand the chop zone. Trees and other plants that pawns cannot stand on inside it are marked for cutting as soon as they appear. Bushes, grass, growing zones and plant pots are left alone.</RwChopZone_DesignatorExpandDesc>
+  <RwChopZone_DesignatorClear>Clear chop zone</RwChopZone_DesignatorClear>
+  <RwChopZone_DesignatorClearDesc>Remove cells from the chop zone. Plants already marked for cutting stay marked.</RwChopZone_DesignatorClearDesc>
+</LanguageData>

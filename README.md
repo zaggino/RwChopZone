@@ -1,0 +1,43 @@
+# Chop Zone
+
+A RimWorld 1.7 mod that adds a chop zone area. Plants that pawns must walk around get the vanilla Cut designation as soon as they appear inside it. Trees and saguaro cacti are the main case, at any growth stage.
+
+## Use
+
+Open the Zone tab and pick **Expand chop zone** (axe icon) or **Clear chop zone**. Paint the area the same way as Snow clear.
+
+Plants get the Cut designation in these cases:
+
+- when you paint the cell;
+- when the map loads;
+- on a scan every 2000 ticks, which is under an in-game hour.
+
+Pawns cut the marked plants through normal Plant cutting work, and trees give wood when grown.
+
+The mod never designates these plants:
+
+- standable plants, such as bushes, grass and most crops;
+- plants in a growing zone or a plant grower (hydroponics, plant pot);
+- plants that already have a designation, such as Harvest or Extract tree;
+- plants the game never auto-cuts (`allowAutoCut` is false), or whose cutting is prevented by `CompPlantPreventCutting`.
+
+Clearing cells from the zone keeps the Cut designations already placed.
+
+## Notes
+
+- With Ideology, the confirmation that the vanilla Cut designator shows for tree lovers is skipped. Pawns whose ideoligion forbids cutting still refuse the job, as in vanilla.
+- The mod has no Harmony dependency and no settings.
+- Safe to add to an existing save. Removing it logs errors about the missing `RwChopZone.Area_ChopZone` class on the next load. Save again to clear them.
+
+## Build
+
+```
+cd Source/RwChopZone
+dotnet build -c Release
+```
+
+The build writes `1.7/Assemblies/RwChopZone.dll`. It references the game through `Krafs.Rimworld.Ref` 1.7.5041.
+
+## Credits
+
+The per-map `MapComponent` approach and the project layout come from [Cleaning Priority (Continued)](https://github.com/emipa606/CleaningPriority), which is MIT licensed.

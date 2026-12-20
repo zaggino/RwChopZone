@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationInsert">
+    <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses/li[text()="Designator_AreaSnowClearClear"]</xpath>
+    <order>Append</order>
+    <!-- Append inserts each entry right after the anchor, so they end up in reverse order. -->
+    <value>
+      <li>RwChopZone.Designator_AreaChopZoneClear</li>
+      <li>RwChopZone.Designator_AreaChopZoneExpand</li>
+    </value>
+  </Operation>
+</Patch>
