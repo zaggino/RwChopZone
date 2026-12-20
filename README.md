@@ -2,6 +2,8 @@
 
 A RimWorld 1.7 mod that adds a chop zone area. Plants that pawns must walk around get the vanilla Cut designation as soon as they appear inside it. Trees and saguaro cacti are the main case, at any growth stage.
 
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860078128).
+
 ## Use
 
 Open the Zone tab and pick **Expand chop zone** (axe icon) or **Clear chop zone**. Paint the area the same way as Snow clear.
