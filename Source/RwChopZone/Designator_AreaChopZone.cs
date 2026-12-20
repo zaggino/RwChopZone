@@ -27,7 +27,7 @@ public abstract class Designator_AreaChopZone : Designator_Cells
             return false;
         }
 
-        return ChopZone.Area[c] != adding;
+        return ChopZone.Contains(c) != adding;
     }
 
     public override void DesignateSingleCell(IntVec3 c)
@@ -38,7 +38,7 @@ public abstract class Designator_AreaChopZone : Designator_Cells
     public override void SelectedUpdate()
     {
         GenUI.RenderMouseoverBracket();
-        ChopZone.Area.MarkForDraw();
+        ChopZone.MarkForDraw();
     }
 }
 

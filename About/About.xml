@@ -11,5 +11,5 @@
 
 Bushes, grass, growing zones and plant pots are left alone, as are plants that already have a designation or that the game never auto-cuts.
 
-Safe to add to an existing save. Removing it from a save logs errors about the missing chop zone area once; save again to clear them.</description>
+Safe to add to an existing save. Removing it logs two errors per map about the missing map component on the next load; save again to clear them.</description>
 </ModMetaData>

@@ -27,7 +27,7 @@ Clearing cells from the zone keeps the Cut designations already placed.
 
 - With Ideology, the confirmation that the vanilla Cut designator shows for tree lovers is skipped. Pawns whose ideoligion forbids cutting still refuse the job, as in vanilla.
 - The mod has no Harmony dependency and no settings.
-- Safe to add to an existing save. Removing it logs errors about the missing `RwChopZone.Area_ChopZone` class on the next load. Save again to clear them.
+- Safe to add to an existing save, and safe to remove. The zone is a grid saved on the mod's map component, not a vanilla area. When the mod is gone, the game logs two errors per map about the missing `RwChopZone.MapComponent_ChopZone` class and drops it, and saving again clears them. A vanilla `Area` subclass would instead load as an empty entry in the map's area list and stop the map from loading.
 
 ## Build
 

@@ -1,24 +1,39 @@
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RwChopZone;
 
-public class MapComponent_ChopZone(Map map) : MapComponent(map)
+// The zone is a grid on this component rather than an Area subclass: a save that loses an
+// unknown Area class can't load its map, while the game drops an unknown MapComponent.
+public class MapComponent_ChopZone(Map map) : MapComponent(map), ICellBoolGiver
 {
     private const int ScanIntervalTicks = 2000;
 
-    public Area_ChopZone Area { get; private set; }
+    // Same render queue as vanilla area overlays.
+    private const int OverlayRenderQueue = 3650;
+
+    private static readonly Color ZoneColor = new(0.85f, 0.55f, 0.1f);
+
+    private BoolGrid grid;
+    private CellBoolDrawer drawer;
+
+    public Color Color => ZoneColor;
+
+    public bool Contains(IntVec3 cell)
+    {
+        return grid[cell];
+    }
+
+    public override void ExposeData()
+    {
+        Scribe_Deep.Look(ref grid, "grid");
+    }
 
     public override void FinalizeInit()
     {
-        // Maps created or saved without this mod have no chop zone yet.
-        Area = map.areaManager.Get<Area_ChopZone>();
-        if (Area == null)
-        {
-            Area = new Area_ChopZone(map.areaManager);
-            map.areaManager.AllAreas.Add(Area);
-        }
-
+        grid ??= new BoolGrid(map);
+        drawer = new CellBoolDrawer(this, map.Size.x, map.Size.z, OverlayRenderQueue);
         DesignateAll();
     }
 
@@ -30,18 +45,42 @@ public class MapComponent_ChopZone(Map map) : MapComponent(map)
         }
     }
 
+    public override void MapComponentUpdate()
+    {
+        drawer.CellBoolDrawerUpdate();
+    }
+
+    public void MarkForDraw()
+    {
+        if (map == Find.CurrentMap && !Find.ScreenshotModeHandler.Active)
+        {
+            drawer.MarkForDraw();
+        }
+    }
+
     public void SetCell(IntVec3 cell, bool inZone)
     {
-        Area[cell] = inZone;
+        grid[cell] = inZone;
+        drawer.SetDirty();
         if (inZone)
         {
             TryDesignate(cell);
         }
     }
 
+    public bool GetCellBool(int index)
+    {
+        return grid[index];
+    }
+
+    public Color GetCellExtraColor(int index)
+    {
+        return Color.white;
+    }
+
     private void DesignateAll()
     {
-        foreach (var cell in Area.ActiveCells)
+        foreach (var cell in grid.ActiveCells)
         {
             TryDesignate(cell);
         }
