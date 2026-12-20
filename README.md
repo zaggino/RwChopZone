@@ -21,6 +21,15 @@ The mod never designates these plants:
 - plants that already have a designation, such as Harvest or Extract tree;
 - plants the game never auto-cuts (`allowAutoCut` is false), or whose cutting is prevented by `CompPlantPreventCutting`.
 
+The last rule leaves these trees standing in a chop zone. Cut them by hand with the vanilla Cut designator if you want them gone.
+
+- Anima tree (Royalty).
+- Gauranlen tree (Ideology), while its Prevent cutting toggle is on, which is the default. Turn the toggle off and the chop zone marks it.
+- Ancient anima tree (Vanilla Exploration Expanded, with Royalty).
+- Phorax, xyril and myrlox trees (Vanilla Expanded Framework psychic bloom).
+
+The same rule covers standable plants that the first rule already skips: healroot, ambrosia, tinctoria, anima grass, Gauranlen moss and pods, and the other psychic bloom plants.
+
 Clearing cells from the zone keeps the Cut designations already placed.
 
 ## Notes
