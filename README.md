@@ -34,7 +34,7 @@ The same rule covers standable plants that the first rule already skips: healroo
 
 Clearing cells from the zone keeps the Cut designations already placed.
 
-Felled trees leave stumps, which aren't plants, so the chop zone doesn't mark them. A stump mod such as [ARY] Automatic Stump Chopping clears them.
+Stumps and burned trees count as plants that pawns must walk around, so the chop zone marks them too, and pawns clear them for wood.
 
 ## Notes
 
