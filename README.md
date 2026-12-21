@@ -6,7 +6,7 @@ Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedet
 
 ## Use
 
-Open the Zone tab and pick **Expand chop zone** (axe icon) or **Clear chop zone**. Paint the area the same way as Snow clear.
+Open the Zone tab and pick **Expand chop zone** (axe icon) or **Clear chop zone**. Paint the area the same way as Snow clear. With Better Architect Menu, the Zone tab sits under Colony.
 
 Plants get the Cut designation in these cases:
 
@@ -33,6 +33,8 @@ The last rule leaves these trees standing in a chop zone. Cut them by hand with 
 The same rule covers standable plants that the first rule already skips: healroot, ambrosia, tinctoria, anima grass, Gauranlen moss and pods, and the other psychic bloom plants.
 
 Clearing cells from the zone keeps the Cut designations already placed.
+
+Felled trees leave stumps, which aren't plants, so the chop zone doesn't mark them. A stump mod such as [ARY] Automatic Stump Chopping clears them.
 
 ## Notes
 
